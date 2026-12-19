@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jake Falgout — Illustration &amp; Digital Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+  /* ====================================================================
+     HOW TO ADD REAL ARTWORK
+     Scroll down to the "ARTWORK DATA" section (search for that phrase).
+     Each piece is one object: give it a title, year, medium, and swap
+     the placeholder <img src="..."> for your real image file, e.g.
+     src="images/riverbend.jpg". Keep the same aspect ratio class
+     (tall / wide / square) or change it to match your image's shape.
+     ==================================================================== */
+
+  :root{
+    --bg: #ECEAE3;
+    --paper: #F5F3EE;
+    --ink: #17181A;
+    --muted: #83807A;
+    --line: #D3CFC5;
+    --accent: #2F4FE0;
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Work Sans', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  ::selection{ background: var(--accent); color: var(--paper); }
+
+  /* ---------- nav ---------- */
+  .nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 5vw;
+    background: rgba(236,234,227,0.86);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-name{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .nav-links{
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a{
+    font-size: 13px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    transition: color .2s ease;
+  }
+  .nav-links a:hover{ color: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding: 7vw 5vw 4vw;
+  }
+  .hero-text{
+    max-width: 62ch;
+    margin: 0 0 4vw;
+  }
+  .hero-eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin: 0 0 18px;
+  }
+  .hero-title{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(34px, 4.6vw, 58px);
+    line-height: 1.08;
+    margin: 0 0 20px;
+    letter-spacing: -0.01em;
+  }
+  .hero-title em{
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub{
+    font-size: 16px;
+    line-height: 1.65;
+    color: #4B4944;
+    max-width: 52ch;
+    margin: 0;
+  }
+  .hero-figure{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1.692;
+    overflow: hidden;
+    background: var(--paper);
+  }
+  .hero-figure img{
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .hero-figure-cap{
+    position: absolute;
+    left: 16px; bottom: 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #fff;
+    background: rgba(23,24,26,0.55);
+    padding: 5px 9px;
+    letter-spacing: 0.03em;
+  }
+
+  /* ---------- section headers ---------- */
+  .section-head{
+    padding: 0 5vw;
+    margin: 5vw 0 2.2vw;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .section-head h2{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 26px;
+    margin: 0;
+  }
+  .section-count{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery{
+    padding: 0 5vw 3vw;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 22px;
+  }
+  .piece{
+    position: relative;
+    grid-column: span 3;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .piece.in-view{ opacity: 1; transform: translateY(0); }
+
+  .frame{
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .frame img{
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .7s ease;
+  }
+  .piece:hover .frame img{ transform: scale(1.035); }
+
+  .sketch-outline{
+    position: absolute;
+    inset: 6px;
+    pointer-events: none;
+  }
+  .sketch-outline span{
+    position: absolute;
+    background: var(--accent);
+  }
+  .sketch-outline .edge-top{
+    top: 0; left: 0; width: 100%; height: 1.5px;
+    transform-origin: left; transform: scaleX(0);
+    transition: transform .3s ease;
+  }
+  .sketch-outline .edge-right{
+    top: 0; right: 0; width: 1.5px; height: 100%;
+    transform-origin: top; transform: scaleY(0);
+    transition: transform .3s ease .1s;
+  }
+  .sketch-outline .edge-bottom{
+    bottom: 0; right: 0; width: 100%; height: 1.5px;
+    transform-origin: right; transform: scaleX(0);
+    transition: transform .3s ease .2s;
+  }
+  .sketch-outline .edge-left{
+    bottom: 0; left: 0; width: 1.5px; height: 100%;
+    transform-origin: bottom; transform: scaleY(0);
+    transition: transform .3s ease .3s;
+  }
+  .piece:hover .sketch-outline span{ transform: scale(1); }
+
+  .piece-cap{
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .piece:hover .piece-cap{ opacity: 1; transform: translateY(0); }
+  .piece-title{
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 15px;
+  }
+  .piece-meta{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* ---------- about ---------- */
+  .about{
+    padding: 5vw;
+    margin-top: 4vw;
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 6vw;
+  }
+  .about-portrait{
+    aspect-ratio: 1/1;
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .about-portrait img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+  .about h2{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 26px;
+    margin: 0 0 18px;
+  }
+  .about p{
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: #4B4944;
+    max-width: 56ch;
+    margin: 0 0 16px;
+  }
+  .about-links{
+    display: flex;
+    gap: 22px;
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .about-links a{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 2px;
+  }
+  .about-links a:hover{ color: var(--accent); border-color: var(--accent); }
+
+  /* ---------- footer ---------- */
+  footer{
+    padding: 24px 5vw 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    margin-top: 4vw;
+  }
+  footer p{
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 860px){
+    .hero{ grid-template-columns: 1fr; gap: 8vw; }
+    .hero-figure{ order: -1; aspect-ratio: 4/3; }
+    .about{ grid-template-columns: 1fr; gap: 8vw; }
+    .gallery{ grid-template-columns: repeat(2, 1fr); }
+    .piece{ grid-column: span 2 !important; }
+    .nav-links{ gap: 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .piece{ transition: none; opacity: 1; transform: none; }
+    .frame img, .sketch-outline rect, .piece-cap{ transition: none; }
+  }
+
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-name" href="#top">Jake Falgout</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="archive.html">Archive</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Illustration &amp; digital art</p>
+    <h1 class="hero-title">Monsters, misfits, and the <em>worlds</em> they walk in.</h1>
+    <p class="hero-sub">A collection of character design, creature concepts, and painted scenes.</p>
+  </div>
+  <figure class="hero-figure">
+    <img src="images/Comrades.jpeg" alt="Comrades — two armored figures standing beside a red-crested and a green-scaled creature in a dust-filled canyon">
+    <figcaption class="hero-figure-cap">Comrades — featured</figcaption>
+  </figure>
+</section>
+
+<div class="section-head" id="work">
+  <h2>Selected work</h2>
+  <span class="section-count"><span id="piece-count">00 pieces</span> shown &middot; <a href="archive.html" style="color:var(--accent); text-decoration:none; border-bottom:1px solid var(--accent);">view full archive &rarr;</a></span>
+</div>
+
+<div class="gallery" id="gallery"></div>
+
+<section class="about" id="about">
+  <div class="about-portrait">
+    <img src="https://placehold.co/700x700/D8D3C6/17181A?font=raleway&text=Portrait" alt="Placeholder portrait — replace with a photo of the artist">
+  </div>
+  <div>
+    <h2>About</h2>
+    <p>Jake Falgout is an illustrator working in character design and creature concepts, with a recurring pull toward dinosaurs, armor, and the strange logic of fantasy worlds.</p>
+    <p>Add a line here about where you're based or what tools you use — small, concrete details read better than "passionate artist."</p>
+    <div class="about-links">
+      <a href="mailto:hello@example.com">Email</a>
+      <a href="#">Instagram</a>
+      <a href="#">Shop</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Jake Falgout</p>
+  <p>Built with care</p>
+</footer>
+
+<script>
+/* ====================================================================
+   ARTWORK DATA — the FEATURED / curated set (Comrades is the hero
+   above and isn't repeated here). Fields:
+     title  — the artwork's name
+     medium — shown as a small caption on hover
+     ratio  — the image's real width/height (keeps frames from
+              cropping the art — measure once with any image tool,
+              e.g. Preview's "Get Info", if you add more pieces)
+     span   — how many of the 6 grid columns it takes (2, 3, 4, or 6).
+              Wider images generally want a bigger span so they don't
+              end up tiny; very wide panoramas look good at span 6.
+     src    — path to the image file in the images/ folder
+   ==================================================================== */
+const artworks = [
+  { title: "The Shell of the Guardian",       medium: "Digital illustration",     ratio: 1.72,  span: 4, src: "images/The_Shell_of_the_Guardian.jpeg" },
+  { title: "Angry Mermaid Sketch",            medium: "Pencil sketch",            ratio: 0.75,  span: 2, src: "images/Angry_Mermaid_Sketch.jpeg" },
+  { title: "The Nomad",                       medium: "Digital illustration",     ratio: 1.355, span: 3, src: "images/The_Nomad.jpeg" },
+  { title: "The Guardian — Character Poses",  medium: "Character turnaround",     ratio: 1.334, span: 3, src: "images/The_Guardiannnn_Character_Poses.jpeg" },
+  { title: "Manusaurus, Character Concept",   medium: "Character concept",        ratio: 0.938, span: 2, src: "images/Manusaurus_Character_Concept.jpeg" },
+  { title: "The Old Man",                     medium: "Digital illustration",     ratio: 0.75,  span: 2, src: "images/The_Old_Man.jpeg" },
+  { title: "Victorite, Shark Dress",          medium: "Character design",         ratio: 0.75,  span: 2, src: "images/Victorite_Shark_Dress.jpeg" },
+  { title: "Tyrant, Human King",              medium: "Digital illustration",     ratio: 2.39,  span: 6, src: "images/Tyrant_Human_King.jpeg" },
+  { title: "Victorite",                       medium: "Character design",         ratio: 0.468, span: 2, src: "images/Victorite.jpeg" },
+  { title: "Cretacia, Film Storyboard",       medium: "Storyboard",               ratio: 1.517, span: 4, src: "images/Cretacia_Film_Story_Board.jpeg" },
+  { title: "A Sorcerer's Stroll",             medium: "Digital illustration",     ratio: 1.919, span: 6, src: "images/A_Sorcerer_s_Stroll.jpeg" },
+  { title: "The Pilot",                       medium: "Digital illustration",     ratio: 1.927, span: 4, src: "images/The_Pilot.jpeg" },
+];
+
+const gallery = document.getElementById('gallery');
+document.getElementById('piece-count').textContent =
+  String(artworks.length).padStart(2, '0') + ' pieces';
+
+artworks.forEach((a, i) => {
+  const el = document.createElement('div');
+  el.className = 'piece';
+  el.style.gridColumn = 'span ' + a.span;
+  el.innerHTML = `
+    <div class="frame" style="aspect-ratio:${a.ratio}">
+      <img src="${a.src}" alt="${a.title}, ${a.medium}" loading="lazy">
+      <div class="sketch-outline">
+        <span class="edge-top"></span>
+        <span class="edge-right"></span>
+        <span class="edge-bottom"></span>
+        <span class="edge-left"></span>
+      </div>
+    </div>
+    <div class="piece-cap">
+      <span class="piece-title">${a.title}</span>
+      <span class="piece-meta">${a.medium}</span>
+    </div>
+  `;
+  gallery.appendChild(el);
+});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('in-view');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.piece').forEach(p => io.observe(p));
+</script>
+
+</body>
+</html>

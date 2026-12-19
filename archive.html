@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archive — Jake Falgout — Illustration &amp; Digital Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+  /* ====================================================================
+     ARCHIVE PAGE. Styles match index.html.
+     To add or rename pieces, scroll down to "ARTWORK DATA".
+     ==================================================================== */
+
+  :root{
+    --bg: #ECEAE3;
+    --paper: #F5F3EE;
+    --ink: #17181A;
+    --muted: #83807A;
+    --line: #D3CFC5;
+    --accent: #2F4FE0;
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Work Sans', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a{ color: inherit; }
+
+  ::selection{ background: var(--accent); color: var(--paper); }
+
+  /* ---------- nav ---------- */
+  .nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 5vw;
+    background: rgba(236,234,227,0.86);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-name{
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .nav-links{
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a{
+    font-size: 13px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    transition: color .2s ease;
+  }
+  .nav-links a[aria-current="page"],
+  .nav-links a:hover{ color: var(--ink); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding: 7vw 5vw 4vw;
+  }
+  .hero-text{
+    max-width: 62ch;
+    margin: 0 0 4vw;
+  }
+  .hero-eyebrow{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin: 0 0 18px;
+  }
+  .hero-title{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(34px, 4.6vw, 58px);
+    line-height: 1.08;
+    margin: 0 0 20px;
+    letter-spacing: -0.01em;
+  }
+  .hero-title em{
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub{
+    font-size: 16px;
+    line-height: 1.65;
+    color: #4B4944;
+    max-width: 52ch;
+    margin: 0;
+  }
+  /* ---------- section headers ---------- */
+  .section-head{
+    padding: 0 5vw;
+    margin: 5vw 0 2.2vw;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .section-head h2{
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 26px;
+    margin: 0;
+  }
+  .section-count{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery{
+    padding: 0 5vw 3vw;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 22px;
+  }
+  .piece{
+    position: relative;
+    grid-column: span 3;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .piece.in-view{ opacity: 1; transform: translateY(0); }
+
+  .frame{
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: var(--paper);
+  }
+
+  .frame img{
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .7s ease;
+  }
+  .piece:hover .frame img{ transform: scale(1.035); }
+
+  .sketch-outline{
+    position: absolute;
+    inset: 6px;
+    pointer-events: none;
+  }
+  .sketch-outline span{
+    position: absolute;
+    background: var(--accent);
+  }
+  .sketch-outline .edge-top{
+    top: 0; left: 0; width: 100%; height: 1.5px;
+    transform-origin: left; transform: scaleX(0);
+    transition: transform .3s ease;
+  }
+  .sketch-outline .edge-right{
+    top: 0; right: 0; width: 1.5px; height: 100%;
+    transform-origin: top; transform: scaleY(0);
+    transition: transform .3s ease .1s;
+  }
+  .sketch-outline .edge-bottom{
+    bottom: 0; right: 0; width: 100%; height: 1.5px;
+    transform-origin: right; transform: scaleX(0);
+    transition: transform .3s ease .2s;
+  }
+  .sketch-outline .edge-left{
+    bottom: 0; left: 0; width: 1.5px; height: 100%;
+    transform-origin: bottom; transform: scaleY(0);
+    transition: transform .3s ease .3s;
+  }
+  .piece:hover .sketch-outline span{ transform: scale(1); }
+
+  .piece-cap{
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .piece:hover .piece-cap{ opacity: 1; transform: translateY(0); }
+  .piece-title{
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 15px;
+  }
+  .piece-meta{
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    padding: 24px 5vw 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    margin-top: 4vw;
+  }
+  footer p{
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 860px){
+    .hero{ grid-template-columns: 1fr; gap: 8vw; }
+    .gallery{ grid-template-columns: repeat(2, 1fr); }
+    .piece{ grid-column: span 2 !important; }
+    .nav-links{ gap: 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .piece{ transition: none; opacity: 1; transform: none; }
+    .frame img, .sketch-outline rect, .piece-cap{ transition: none; }
+  }
+
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-name" href="index.html">Jake Falgout</a>
+  <ul class="nav-links">
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="archive.html" aria-current="page">Archive</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Illustration &amp; digital art</p>
+    <h1 class="hero-title">Archive</h1>
+  </div>
+</section>
+
+<div class="section-head" id="illustration">
+  <h2>Illustration &amp; concepts</h2>
+  <span class="section-count"><span id="illustration-count">00 pieces</span> &middot; <a href="index.html#work" style="color:var(--accent); text-decoration:none; border-bottom:1px solid var(--accent);">&larr; selected work</a></span>
+</div>
+
+<div class="gallery" id="illustration-gallery"></div>
+
+<div class="section-head" id="storyboard">
+  <h2>Cretacia, film storyboard</h2>
+  <span class="section-count" id="storyboard-count">00 pages</span>
+</div>
+
+<div class="gallery" id="storyboard-gallery"></div>
+
+<footer>
+  <p>&copy; 2026 Jake Falgout</p>
+  <p>Built with care</p>
+</footer>
+
+<script>
+/* ====================================================================
+   ARTWORK DATA. Same fields as index.html:
+     title  — shown on hover
+     medium — small caption on hover
+     ratio  — the image's real width/height
+     span   — how many of the 6 grid columns it takes
+     src    — path to the image file
+   Pieces appear in the order listed.
+   ==================================================================== */
+const illustrations = [
+  { title: "Dinosaur and Pirate",                             medium: "Digital illustration",  ratio: 2.416, span: 6, src: "images/archive/IMG_4686.JPG" },
+  { title: "Armored Dinosaur, Purple and Orange",             medium: "Digital illustration",  ratio: 1.334, span: 3, src: "images/archive/IMG_4600.JPG" },
+  { title: "Armored Dinosaur, Purple and Orange (Crested)",   medium: "Digital illustration",  ratio: 1.334, span: 3, src: "images/archive/IMG_4601.JPG" },
+  { title: "Armored Dinosaur, Red and Yellow",                medium: "Digital illustration",  ratio: 1.334, span: 3, src: "images/archive/IMG_4599.JPG" },
+  { title: "Armored Dinosaur, Red and Yellow (Crested)",      medium: "Digital illustration",  ratio: 1.334, span: 3, src: "images/archive/IMG_4602.JPG" },
+  { title: "Tyrannosaurus Rex",                               medium: "Digital illustration",  ratio: 1.544, span: 3, src: "images/archive/IMG_4582.JPG" },
+  { title: "Tyrannosaurus Rex, Study",                        medium: "Creature concept",      ratio: 1.334, span: 3, src: "images/archive/IMG_4583.JPG" },
+  { title: "Feathered Dinosaur, Head Studies I",              medium: "Concept sketch",        ratio: 1.029, span: 3, src: "images/archive/IMG_4569.JPG" },
+  { title: "Feathered Dinosaur, Head Studies II",             medium: "Concept sketch",        ratio: 1.029, span: 3, src: "images/archive/IMG_4570.JPG" },
+  { title: "Feathered Dinosaur, Body Studies 1–4",            medium: "Concept sketch",        ratio: 1.029, span: 2, src: "images/archive/IMG_4571.JPG" },
+  { title: "Feathered Dinosaur, Body Studies 5–7",            medium: "Concept sketch",        ratio: 1.029, span: 2, src: "images/archive/IMG_4572.JPG" },
+  { title: "Feathered Dinosaur, Body Studies 8–9",            medium: "Concept sketch",        ratio: 1.029, span: 2, src: "images/archive/IMG_4573.JPG" },
+  { title: "Feathered Dinosaur, Color Studies I",             medium: "Creature concept",      ratio: 1.029, span: 2, src: "images/archive/IMG_4578.JPG" },
+  { title: "Feathered Dinosaur, Color Studies II",            medium: "Creature concept",      ratio: 1.029, span: 2, src: "images/archive/IMG_4579.JPG" },
+  { title: "Plated Dinosaur, Color Studies",                  medium: "Creature concept",      ratio: 0.595, span: 2, src: "images/archive/IMG_4608.JPG" },
+  { title: "Three Creatures",                                 medium: "Creature concept",      ratio: 1.861, span: 4, src: "images/archive/IMG_4685.JPG" },
+  { title: "Horned Dinosaur, Variations",                     medium: "Creature concept",      ratio: 0.893, span: 2, src: "images/archive/IMG_4581.JPG" },
+  { title: "Divers and Mermaid, Sketches",                    medium: "Concept sketch",        ratio: 1.334, span: 4, src: "images/archive/IMG_4584.JPG" },
+  { title: "Diver Variations",                                medium: "Concept sketch",        ratio: 0.75,  span: 2, src: "images/archive/IMG_4596.JPG" },
+  { title: "Diver and Shark Mermaid",                         medium: "Sketch",                ratio: 1.334, span: 2, src: "images/archive/IMG_4588.JPG" },
+  { title: "Diver with Flora Capsule",                        medium: "Concept sketch",        ratio: 1.334, span: 2, src: "images/archive/IMG_4591.JPG" },
+  { title: "Mermaid and Round Diver",                         medium: "Sketch",                ratio: 1.334, span: 2, src: "images/archive/IMG_4593.JPG" },
+  { title: "Mermaid and Diver, Seafloor",                     medium: "Sketch",                ratio: 0.75,  span: 3, src: "images/archive/IMG_4594.JPG" },
+  { title: "Merman and Submersible",                          medium: "Sketch",                ratio: 0.75,  span: 3, src: "images/archive/IMG_4595.JPG" },
+];
+
+const storyboard = [
+  { title: "Cretacia, Film Storyboard — Page 1",              medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3077.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 2",              medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3076.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 3",              medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3075.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 4",              medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3074.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 6",              medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3072.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 7",              medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3071.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 8",              medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3070.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 9",              medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3069.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 10",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3068.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 11",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3067.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 12",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3066.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 13",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3065.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 14",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3064.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 15",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3063.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 16",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3062.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 17",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3061.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 18",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3060.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 19",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3059.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 20",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3058.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 21",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3057.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 22",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3056.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 23",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3055.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 24",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3054.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 25",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3053.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 26",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3052.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 27",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3051.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 28",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3050.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 29",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3049.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 30",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3048.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 31",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3047.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 32",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3046.JPG" },
+  { title: "Cretacia, Film Storyboard — Page 33",             medium: "Storyboard",            ratio: 1.517, span: 3, src: "images/archive/IMG_3045.JPG" },
+];
+
+function renderGallery(artworks, galleryId, countId, unit){
+const gallery = document.getElementById(galleryId);
+document.getElementById(countId).textContent =
+  String(artworks.length).padStart(2, '0') + ' ' + unit;
+
+artworks.forEach((a, i) => {
+  const el = document.createElement('div');
+  el.className = 'piece';
+  el.style.gridColumn = 'span ' + a.span;
+  el.innerHTML = `
+    <div class="frame" style="aspect-ratio:${a.ratio}">
+      <img src="${a.src}" alt="${a.title}, ${a.medium}" loading="lazy">
+      <div class="sketch-outline">
+        <span class="edge-top"></span>
+        <span class="edge-right"></span>
+        <span class="edge-bottom"></span>
+        <span class="edge-left"></span>
+      </div>
+    </div>
+    <div class="piece-cap">
+      <span class="piece-title">${a.title}</span>
+      <span class="piece-meta">${a.medium}</span>
+    </div>
+  `;
+  gallery.appendChild(el);
+});
+
+}
+
+renderGallery(illustrations, 'illustration-gallery', 'illustration-count', 'pieces');
+renderGallery(storyboard, 'storyboard-gallery', 'storyboard-count', 'pages');
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.classList.add('in-view');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.piece').forEach(p => io.observe(p));
+</script>
+
+</body>
+</html>
